@@ -1,0 +1,7 @@
+:root {
+    --ton: 210;
+    --ana: hsl(var(--ton) 60% 35%);
+    --acik-ton: hsl(var(--ton) 60% 95%);
+    --arka-plan: #f8f9fa;
+    --metin: #222222;
+}
