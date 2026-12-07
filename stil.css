@@ -5,3 +5,45 @@
     --arka-plan: #f8f9fa;
     --metin: #222222;
 }
+
+body{
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--arka-plan);
+    color: var(--metin);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+header{
+    background-color: var(--ana);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+h1, h2{
+    color: var(--ana);
+}
+
+a {
+    color: var(--ana);
+}
+
+a:hover {
+    color: hsl(var(--ton) 60% 25%);
+}
+
+button {
+    background-color: var(--ana);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.9;
+}
