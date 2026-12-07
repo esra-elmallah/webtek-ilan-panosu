@@ -5,7 +5,9 @@ if (form) {
     form.addEventListener("submit", function (e){
         e.preventDefault(); // sayfanın yenilenmesini engeller
         //başarı mesajını yerleştir
+        if (ileti){
         ileti.textContent = "Başvurunuz alındı.";
+        }
         //Formu temizle
         form.reset();
 
