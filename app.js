@@ -64,3 +64,24 @@ async function baslat() {
 }
 
 baslat();
+baslat();
+
+function filtreleVeCiz() {
+  const seciliAlan = $("#alan").value;
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
+
+  const filtrelenen = ilanlar.filter((ilan) => {
+    const alanUyuyor = !seciliAlan || ilan.alan === seciliAlan;
+
+    const pozisyon = (ilan.pozisyon ?? "").toLocaleLowerCase("tr");
+    const firma = (ilan.firma ?? "").toLocaleLowerCase("tr");
+    const aramaUyuyor = !aranan || pozisyon.includes(aranan) || firma.includes(aranan);
+
+    return alanUyuyor && aramaUyuyor;
+  });
+
+  ciz(filtrelenen);
+}
+
+$("#alan").addEventListener("change", filtreleVeCiz);
+$("#arama").addEventListener("input", filtreleVeCiz);
