@@ -33,10 +33,19 @@ header a:hover {
 }
 h1 {
     color: white;
+    font-family: "Libre Baskerville", "Times New Roman", Georgia,serif;
+    font-size: 2.7rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin: 0 0 0.75rem 0;
 } 
 
 h2{
     color: var(--ana);
+    font-family: "Libre Baskerville", "Times New Roman", Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
 a {
@@ -81,4 +90,100 @@ main{
     border-left: 5px solid var(--ana);
     border-radius: 6px;
     padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.basvur {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+#ilanlar li h3 {
+    color: var(--ana);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem 0;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--acik-ton);
+}
+
+#ilanlar li p {
+    margin: 0.35rem 0;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+#ilanlar li p:last-of-type {
+    margin-top: 0.75rem;
+    margin-bottom: 1.25rem;
+    color: var(--metin);
+    font-size: 1rem;
+}
+
+#liste-sayisi{
+    display: inline-block;
+    background-color: var(--acik-ton);
+    color: var(--ana);
+    border: 1px solid var(--ana);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+.filtreler {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.filtreler label {
+    font-weight: 600;
+}
+
+.filtreler select,
+.filtreler input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: white;
+}
+
+.filtreler input {
+    min-width: 240px;
+}
+
+.filtreler select:focus,
+.filtreler input:focus {
+    outline: 2px solid var(--ana);
+    border-color: var(--ana);
+}
+
+#basvuru {
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+#basvuru input[type="text"],
+#basvuru input[type="email"],
+#basvuru input[type="tel"],
+#basvuru input[type="url"],
+#basvuru select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-top: 4px;
+}
+
+#basvuru button[type="submit"] {
+    align-self: flex-start;
 }

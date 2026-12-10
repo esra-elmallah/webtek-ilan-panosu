@@ -6,7 +6,7 @@ if (form) {
         e.preventDefault(); // sayfanın yenilenmesini engeller
         
         // ileti paragrafını her seferinde güvenli bir bulup yazdırıyoruz
-        const ileti = document.grtElementById("basvuru-ileti");
+        const ileti = document.getElementById("basvuru-ileti");
         if (ileti){
         ileti.textContent = "Başvurunuz alındı.";
         }

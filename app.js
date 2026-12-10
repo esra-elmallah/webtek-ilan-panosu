@@ -8,6 +8,29 @@ const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", si
 
 let ilanlar = [];
 
+const ANAHTAR = "basvuracaklarim";
+
+function basvuracaklariOku() {
+  try {
+    const ham = localStorage.getItem(ANAHTAR);
+    const veri = ham ? JSON.parse(ham) : [];
+    return Array.isArray(veri) ? veri.map(Number) : [];
+  } catch {
+    return [];
+  }
+}
+
+function basvuracaklariYaz(dizi) {
+  localStorage.setItem(ANAHTAR, JSON.stringify(dizi));
+}
+
+function sayaciGuncelle() {
+  const liste = basvuracaklariOku();
+  const sayac = $("#liste-sayisi");
+  if (sayac) {
+    sayac.textContent = `Başvuracaklarım: ${liste.length}`;
+  }
+}
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
@@ -33,7 +56,15 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.dataset.id = ilan.id;
+  dugme.textContent = basvuracaklariOku().includes(Number(ilan.id))
+  ? "Listemden çıkar"
+  : "Listeme ekle";
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -52,7 +83,7 @@ async function baslat() {
     // TAMAMLAYIN 1: Yanıt başarılı değilse (örneğin 404) bir hata fırlatın.
     // Hata mesajında yanıtın durum kodu yazsın.
     if (!yanit.ok){
-      throw new Error('HTTP ${yanit.status}');
+      throw new Error(`HTTP ${yanit.status}`);
     }
 
     ilanlar = await yanit.json(); // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
@@ -64,7 +95,7 @@ async function baslat() {
 }
 
 baslat();
-baslat();
+
 
 function filtreleVeCiz() {
   const seciliAlan = $("#alan").value;
@@ -85,3 +116,24 @@ function filtreleVeCiz() {
 
 $("#alan").addEventListener("change", filtreleVeCiz);
 $("#arama").addEventListener("input", filtreleVeCiz);
+
+$("#ilanlar").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;
+
+  const id = Number(dugme.dataset.id);
+  let liste = basvuracaklariOku();
+
+  if (liste.includes(id)) {
+    liste = liste.filter((x) => x !== id);
+    dugme.textContent = "Listeme ekle";
+  } else {
+    liste.push(id);
+    dugme.textContent = "Listemden çıkar";
+  }
+
+  basvuracaklariYaz(liste);
+  sayaciGuncelle();
+});
+
+sayaciGuncelle();
