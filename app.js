@@ -1,7 +1,7 @@
 // app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
 
-import { ilanlarigetir } form "./veri.js";
+import { ilanlariGetir } from "./veri.js";
 const ADRES = "ilanlar.json";
 const $ = (secici) => document.querySelector(secici);
 
